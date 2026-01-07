@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Schedule Interview - Admin</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: url('https://media.licdn.com/dms/image/v2/C561BAQHA2-sfph3y7Q/company-background_10000/company-background_10000/0/1585975556591/presidency_university_india_cover?e=2147483647&v=beta&t=bv5_-VcDsp3nj033crDV92i-DFP_fk70MlBUq3i_me4')
+                  no-repeat center center/cover;
+      height: 100vh;
+      color: white;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: -1;
+    }
+
+    .navbar {
+      background: rgba(0,0,0,0.85);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar h1 {
+      color: #ffd700;
+      font-size: 26px;
+    }
+
+    .navbar a {
+      color: #ffd700;
+      text-decoration: none;
+      font-weight: 500;
+      margin-left: 20px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 100px auto;
+      background: rgba(0,0,0,0.85);
+      padding: 30px;
+      border-radius: 15px;
+      border: 2px solid gold;
+      box-shadow: 0 0 15px gold;
+    }
+
+    h2 {
+      text-align: center;
+      color: #ffd700;
+      margin-bottom: 20px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #ffd700;
+      border: none;
+      border-radius: 25px;
+      font-weight: bold;
+      cursor: pointer;
+      color: black;
+    }
+
+    button:hover {
+      background: orange;
+    }
+
+    .footer {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.8);
+      padding: 12px;
+      text-align: center;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <h1>Placement Management</h1>
+    <div>
+      <a href="/admin/dashboard">Dashboard</a>
+      <a href="/logout">Logout</a>
+    </div>
+  </div>
+
+  <!-- Schedule Form -->
+  <div class="container">
+    <h2>Schedule Interview</h2>
+
+    <form action="/admin/schedule-interview" method="post">
+      <input type="hidden" name="applicationId" th:value="${application.id}" />
+
+      <input type="text" th:value="${application.applicantName}" readonly />
+      <input type="text" th:value="${application.company}" readonly />
+
+      <input type="datetime-local" name="interviewDateTime" required />
+
+      <textarea name="remarks" placeholder="Admin remarks (optional)" rows="4"></textarea>
+
+      <button type="submit">Schedule Interview</button>
+    </form>
+  </div>
+
+  <div class="footer">
+    &copy; 2025 Placement Management System | Admin Panel
+  </div>
+
+</body>
+</html>

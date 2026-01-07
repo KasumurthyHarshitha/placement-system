@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Company - Admin</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: url('https://media.licdn.com/dms/image/v2/C561BAQHA2-sfph3y7Q/company-background_10000/company-background_10000/0/1585975556591/presidency_university_india_cover?e=2147483647&v=beta&t=bv5_-VcDsp3nj033crDV92i-DFP_fk70MlBUq3i_me4')
+      no-repeat center center/cover;
+      min-height: 100vh;
+      position: relative;
+      color: white;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: -1;
+    }
+
+    .navbar {
+      background: rgba(0,0,0,0.85);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar h1 {
+      color: #ffd700;
+      font-size: 26px;
+    }
+
+    .navbar a {
+      color: #ffd700;
+      text-decoration: none;
+      margin-left: 20px;
+    }
+
+    .box {
+      max-width: 500px;
+      margin: 100px auto;
+      background: rgba(0,0,0,0.85);
+      padding: 30px;
+      border-radius: 15px;
+      border: 2px solid gold;
+      box-shadow: 0 0 15px gold;
+    }
+
+    h2 {
+      text-align: center;
+      color: #ffd700;
+      margin-bottom: 20px;
+    }
+
+    input, textarea, button {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    button {
+      background: #ffd700;
+      color: black;
+      font-weight: bold;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: orange;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <h1>Placement Management</h1>
+  <div>
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/logout">Logout</a>
+  </div>
+</div>
+
+<div class="box">
+  <h2>Add Company</h2>
+
+  <form action="/admin/add-company" method="post">
+    <input type="text" name="name" placeholder="Company Name" required>
+    <input type="text" name="position" placeholder="Position" required>
+    <textarea name="description" placeholder="Job Description"></textarea>
+    <button type="submit">Add Company</button>
+  </form>
+</div>
+
+</body>
+</html>

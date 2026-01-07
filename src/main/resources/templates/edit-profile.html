@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Profile</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: url('https://media.licdn.com/dms/image/v2/C561BAQHA2-sfph3y7Q/company-background_10000/company-background_10000/0/1585975556591/presidency_university_india_cover')
+            no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.65);
+            z-index: -1;
+        }
+
+        .box {
+            background: rgba(0,0,0,0.85);
+            padding: 35px;
+            width: 400px;
+            border-radius: 15px;
+            border: 2px solid gold;
+            box-shadow: 0 0 20px gold;
+        }
+
+        h2 {
+            text-align: center;
+            color: #ffd700;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #ffd700;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            color: black;
+        }
+
+        button:hover {
+            background: orange;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Edit Profile</h2>
+
+    <form action="/updateProfile" method="post">
+        <input type="text" name="name" th:value="${user.name}" placeholder="Name" required>
+        <input type="text" name="phone" th:value="${user.phone}" placeholder="Phone">
+        <input type="text" name="skills" th:value="${user.skills}" placeholder="Skills">
+        <input type="text" name="education" th:value="${user.education}" placeholder="Education">
+
+        <button type="submit">Update Profile</button>
+    </form>
+</div>
+
+</body>
+</html>

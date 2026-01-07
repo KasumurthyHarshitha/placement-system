@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Companies</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: url('https://media.licdn.com/dms/image/v2/C561BAQHA2-sfph3y7Q/company-background_10000/company-background_10000/0/1585975556591/presidency_university_india_cover')
+      no-repeat center center/cover;
+      min-height: 100vh;
+      color: white;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: -1;
+    }
+
+    .navbar {
+      background: rgba(0,0,0,0.85);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar h1 {
+      color: #ffd700;
+    }
+
+    .navbar a {
+      color: #ffd700;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 80px auto;
+      background: rgba(0,0,0,0.85);
+      padding: 30px;
+      border-radius: 15px;
+      border: 2px solid gold;
+      box-shadow: 0 0 15px gold;
+    }
+
+    h2 {
+      text-align: center;
+      color: #ffd700;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid gold;
+      text-align: center;
+    }
+
+    th {
+      color: black;
+      background: #ffd700;
+    }
+
+    a.delete {
+      color: red;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .back {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .back a {
+      color: #ffd700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <h1>Placement Management</h1>
+  <div>
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/logout">Logout</a>
+  </div>
+</div>
+
+<div class="container">
+  <h2>Companies</h2>
+
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Position</th>
+      <th>Action</th>
+    </tr>
+
+    <tr th:each="c : ${companies}">
+      <td th:text="${c.name}"></td>
+      <td th:text="${c.position}"></td>
+      <td>
+        <a class="delete"
+           th:href="@{/admin/delete-company/{id}(id=${c.id})}">
+          Delete
+        </a>
+      </td>
+    </tr>
+  </table>
+
+  <div class="back">
+    <a href="/admin/dashboard">⬅ Back</a>
+  </div>
+</div>
+
+</body>
+</html>

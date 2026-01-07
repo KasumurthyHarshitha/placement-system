@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard - Placement Management</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: url('https://media.licdn.com/dms/image/v2/C561BAQHA2-sfph3y7Q/company-background_10000/company-background_10000/0/1585975556591/presidency_university_india_cover?e=2147483647&v=beta&t=bv5_-VcDsp3nj033crDV92i-DFP_fk70MlBUq3i_me4')
+            no-repeat center center/cover;
+            color: white;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: -1;
+        }
+
+        .navbar {
+            background: rgba(0,0,0,0.85);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h1 {
+            color: #ffd700;
+            font-size: 26px;
+        }
+
+        .navbar a {
+            color: #ffd700;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 80px auto;
+            background: rgba(0,0,0,0.85);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid gold;
+            box-shadow: 0 0 15px gold;
+        }
+
+        h2 {
+            color: #ffd700;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .card {
+            background: black;
+            border: 2px solid gold;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .card b {
+            color: #ffd700;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h1>Placement Management</h1>
+    <div>
+        <a href="/">Home</a>
+        <a href="/jobs">Jobs</a>
+        <a href="/companies">Companies</a>
+        <a href="/profile">Profile</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+    <!-- AVAILABLE COMPANIES -->
+    <h2>Available Companies</h2>
+
+    <div th:each="c : ${companies}" class="card">
+        <p>
+            <b th:text="${c.name}"></b><br>
+            Position: <span th:text="${c.position}"></span><br><br>
+            <a th:href="@{/student/apply/{id}(id=${c.id})}" style="color:#ffd700;">Apply</a>
+        </p>
+    </div>
+
+    <!-- MY APPLICATIONS -->
+    <h2>My Applications</h2>
+
+    <div th:each="a : ${applications}" class="card">
+        <p>
+            <b th:text="${a.company}"></b><br>
+
+            Status:
+            <span class="status" th:text="${a.status}"></span>
+            <br><br>
+
+            <span th:if="${a.interviewDateTime != null}">
+                Interview Scheduled:
+                <span th:text="${a.interviewDateTime}"></span>
+            </span>
+
+            <span th:if="${a.interviewDateTime == null}">
+                Interview: Not Scheduled
+            </span>
+
+            <br><br>
+
+            <span th:if="${a.adminRemarks != null}">
+                Remarks:
+                <span th:text="${a.adminRemarks}"></span>
+            </span>
+        </p>
+    </div>
+
+</div>
+
+<div class="footer">
+    &copy; 2025 Placement Management System
+</div>
+
+</body>
+</html>

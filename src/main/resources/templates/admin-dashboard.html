@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: url('https://media.licdn.com/dms/image/v2/C561BAQHA2-sfph3y7Q/company-background_10000/company-background_10000/0/1585975556591/presidency_university_india_cover')
+            no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.65);
+            z-index: -1;
+        }
+
+        .dashboard-box {
+            background: rgba(0,0,0,0.85);
+            padding: 170px;
+            width: 1800px;
+            border-radius: 15px;
+            border: 2px solid gold;
+            box-shadow: 0 0 20px gold;
+            text-align: center;
+        }
+
+        .dashboard-box h2 {
+            color: #ffd700;
+            margin-bottom: 30px;
+            font-size: 26px;
+        }
+
+        .menu a {
+            display: block;
+            margin: 15px 0;
+            padding: 12px;
+            background: black;
+            border: 2px solid gold;
+            border-radius: 10px;
+            color: #ffd700;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .menu a:hover {
+            background: #ffd700;
+            color: black;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-box">
+    <h2>Admin Dashboard</h2>
+
+    <div class="menu">
+        <a href="/admin/add-company">➕ Add Company</a>
+        <a href="/admin/companies">🏢 View Companies</a>
+        <a href="/admin/applications">📄 Applications</a>
+        <a href="/logout">🚪 Logout</a>
+    </div>
+</div>
+
+</body>
+</html>

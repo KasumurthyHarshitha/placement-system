@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Applications</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: url('https://media.licdn.com/dms/image/v2/C561BAQHA2-sfph3y7Q/company-background_10000/company-background_10000/0/1585975556591/presidency_university_india_cover')
+      no-repeat center center/cover;
+      min-height: 100vh;
+      color: white;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: -1;
+    }
+
+    .navbar {
+      background: rgba(0,0,0,0.85);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar h1 {
+      color: #ffd700;
+    }
+
+    .navbar a {
+      color: #ffd700;
+      text-decoration: none;
+      margin-left: 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 70px auto;
+      background: rgba(0,0,0,0.85);
+      padding: 30px;
+      border-radius: 15px;
+      border: 2px solid gold;
+      box-shadow: 0 0 15px gold;
+    }
+
+    h2 {
+      text-align: center;
+      color: #ffd700;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid gold;
+      text-align: center;
+    }
+
+    th {
+      background: #ffd700;
+      color: black;
+    }
+
+    select, button {
+      padding: 6px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    button {
+      background: #ffd700;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .back {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .back a {
+      color: #ffd700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <h1>Placement Management</h1>
+  <div>
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/logout">Logout</a>
+  </div>
+</div>
+
+<div class="container">
+  <h2>Student Applications</h2>
+
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Company</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+
+    <tr th:each="a : ${applications}">
+      <td th:text="${a.applicantName}"></td>
+      <td th:text="${a.email}"></td>
+      <td th:text="${a.company}"></td>
+      <td th:text="${a.status}"></td>
+      <td>
+        <form action="/admin/update-status" method="post">
+          <input type="hidden" name="appId" th:value="${a.id}">
+          <select name="status">
+            <option value="APPLIED">APPLIED</option>
+            <option value="INTERVIEW_SCHEDULED">INTERVIEW</option>
+            <option value="SELECTED">SELECTED</option>
+            <option value="REJECTED">REJECTED</option>
+          </select>
+          <button type="submit">Update</button>
+        </form>
+      </td>
+    </tr>
+  </table>
+
+  <div class="back">
+    <a href="/admin/dashboard">⬅ Back</a>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>All Applications - Admin</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: url('https://media.licdn.com/dms/image/v2/C561BAQHA2-sfph3y7Q/company-background_10000/company-background_10000/0/1585975556591/presidency_university_india_cover?e=2147483647&v=beta&t=bv5_-VcDsp3nj033crDV92i-DFP_fk70MlBUq3i_me4')
+      no-repeat center center/cover;
+      min-height: 100vh;
+      position: relative;
+      color: white;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: -1;
+    }
+
+    .navbar {
+      background: rgba(0,0,0,0.85);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar h1 {
+      color: #ffd700;
+      font-size: 26px;
+    }
+
+    .navbar a {
+      color: #ffd700;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 80px auto;
+      background: rgba(0,0,0,0.85);
+      padding: 30px;
+      border-radius: 15px;
+      border: 2px solid gold;
+      box-shadow: 0 0 15px gold;
+    }
+
+    h2 {
+      text-align: center;
+      color: #ffd700;
+      margin-bottom: 25px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: black;
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid gold;
+      text-align: center;
+    }
+
+    th {
+      background: #ffd700;
+      color: black;
+    }
+
+    tr:hover {
+      background: rgba(255,215,0,0.1);
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <h1>Placement Management</h1>
+  <div>
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/logout">Logout</a>
+  </div>
+</div>
+
+<div class="container">
+  <h2>All Student Applications</h2>
+
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Company</th>
+      <th>Status</th>
+    </tr>
+
+    <tr th:each="app : ${applications}">
+      <td th:text="${app.id}"></td>
+      <td th:text="${app.applicantName}"></td>
+      <td th:text="${app.email}"></td>
+      <td th:text="${app.company}"></td>
+      <td th:text="${app.status}"></td>
+    </tr>
+  </table>
+</div>
+
+</body>
+</html>
