@@ -33,15 +33,17 @@ Student/Admin Registration → Login → View Companies → Apply for Jobs → T
 
 API Endpoints
 
-Method	|	Endpoint	|	Description			    |
-----------------------------------------------------|
-POST	|	signup		|	Register new user		|
-POST	|	login		|	User login				|
-GET		|	companies	|	View all companies		|
-POST	|	companies	|	Add new company (Admin)	|
-GET		|	applications|	View applied jobs		|
-POST	|	apply		|	Apply for a job			|
-PUT		|	profile		|	Update user profile		|
+###  API Endpoints
+
+| Method | Endpoint | Description |
+|:--- |:--- |:--- |
+| **POST** | `/signup` | Register a new user |
+| **POST** | `/login` | User authentication/login |
+| **GET** | `/companies` | View all registered companies |
+| **POST** | `/companies` | Add a new company (Admin access required) |
+| **GET** | `/applications` | View all jobs applied for by the student |
+| **POST** | `/apply` | Submit an application for a job |
+| **PUT** | `/profile` | Update personal user profile details |
 
 HOW TO RUN
 
